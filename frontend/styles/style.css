@@ -1,0 +1,102 @@
+/* APARÊNCIA GERAL DA PÁGINA */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eeeeee;
+    margin: 0;
+}
+
+/* LARGURA E CENTRALIZAÇÃO */
+main {
+    width: 85%;
+    margin: 30px auto;
+}
+
+/* TÍTULOS */
+h1 {
+    color: #222;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+/* CAIXAS DE CADASTRO E LISTAGEM */
+section {
+    background-color: white;
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* ORGANIZAÇÃO DOS CAMPOS */
+.fields {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* CADA CAMPO INDIVIDUAL */
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 130px;
+}
+
+/* CAIXAS DE DIGITAÇÃO */
+input, select {
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+}
+
+/* ORGANIZAÇÃO DOS BOTÕES */
+.action {
+    margin-top: 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* TODOS OS BOTÕES */
+button {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+/* BOTÃO DE CADASTRAR */
+.primary {
+    background-color: #0041e6;
+    color: white;
+}
+
+/* BOTÕES DE BUSCAR E ALTERAR */
+.secondary {
+    background-color: #eeeeee;
+    color: black;
+}
+
+/* BOTÃO DE EXCLUIR */
+.danger {
+    background-color: #a82626;
+    color: white;
+}
+
+/* MENSAGEM RETORNADA PELA API */
+.feedback {
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+/* LISTA DE REGISTROS */
+li {
+    margin-bottom: 8px;
+}
+
+.stock-item {
+    list-style: none;
+    background-color: #f3f6ff;
+    border-left: 4px solid #0041e6;
+    padding: 10px 12px;
+}

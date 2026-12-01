@@ -1,0 +1,25 @@
+{
+  "name": "AvaliacaoDesWeb",
+  "version": "1.0.0",
+  "description": "FullStack",
+  "homepage": "https://github.com/CarlosFortunato1234/AvaliacaoDesWeb#readme",
+  "bugs": {
+    "url": "https://github.com/CarlosFortunato1234/AvaliacaoDesWeb/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CarlosFortunato1234/AvaliacaoDesWeb.git"
+  },
+  "license": "ISC",
+  "author": "Carlos Daniel",
+  "type": "module",
+  "main": "exemplo.js",
+  "scripts": {
+    "test": "jest",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

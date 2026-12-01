@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Produtos</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>Gestão de Produtos</h1>
+            <p>Cadastre, Consulte, movimente estoque e remova produtos em um só lugar.</p>
+            <section>
+                <div>
+                    <span>Dados do produto</span>
+                    <h2>Gerenciar cadastro de produto</h2>
+                </div>
+
+                <div class="fields">
+                    <label class="field">
+                        <span>ID:</span>
+                        <input type="number" id="id" min="1" step="1" placeholder="Ex.: 7" autocomplete="off">
+                    </label>
+                    <label class="field">
+                        <span>PRODUTO:</span>
+                        <input type="text" id="produto" placeholder="Nome do produto" autocomplete="off">
+                    </label>
+                    <label class="field">
+                        <span>TIPO DE MOVIMENTAÇÃO:</span>
+                        <select id="tipomovi">
+                            <option value="" selected disabled>Selecione</option>
+                            <option value="E">Entrada</option>
+                            <option value="S">Saída</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Quantidade:</span>
+                        <input type="number" id="quantidade" min="0.01" step="any" placeholder="Quantidade" autocomplete="off">
+                    </label>
+                    <label class="field">
+                        <span>RESPONSÁVEL:</span>
+                        <input type="text" id="responsavel" placeholder="Nome do responsável" autocomplete="off">
+                    </label>
+                </div>
+                <!-- MANTER os onclick; devem chamar funções existentes no JS. -->
+                <div class="action">
+                    <button type="button" class="primary" onclick="criar()">Registrar movimentação</button>
+                    <button type="button" class="secondary" onclick="buscarTodos()">Atualizar saldo e histórico</button>
+                    <button type="button" class="secondary" onclick="buscarUm()">Consultar por ID</button>
+                    <button type="button" class="secondary" onclick="alterar()">Salvar alteração</button>
+                    <button type="button" class="danger" onclick="deletar()">Excluir movimentação</button>
+                </div>
+                <p class="feedback" id="resultado"></p>
+            </section>
+            <section>
+                <div>
+                    <span>Cadastros</span>
+                    <h2>Saldo atual por produto</h2>
+                    <ul id="listaestoque"></ul>
+                    <h2>Histórico de movimentações</h2>
+                    <ul id="listaprodutos"></ul>
+                </div>
+            </section>
+        </header>
+    </main>
+    <!-- MANTER: conecta este HTML ao JavaScript do frontend. -->
+    <script src="scripts/index.js"></script>
+</body>
+</html>
