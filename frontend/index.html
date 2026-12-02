@@ -78,7 +78,19 @@
             <section>
                 <span>Estoque</span>
                 <h2>Saldo atual por produto</h2>
-                <ul id="listaestoque"></ul>
+                <div class="table-wrap">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Produto</th>
+                                <th scope="col">Saldo atual</th>
+                                <th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listaestoque"></tbody>
+                    </table>
+                </div>
             </section>
 
             <section>

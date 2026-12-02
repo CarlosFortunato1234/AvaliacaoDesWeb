@@ -141,17 +141,44 @@ li {
     margin-bottom: 8px;
 }
 
-.stock-item {
-    list-style: none;
+.table-wrap {
+    overflow-x: auto;
+}
+
+.stock-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.stock-table th,
+.stock-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.stock-table th {
     background-color: var(--color-accent-soft);
-    border-left: 4px solid var(--color-accent);
-    padding: 10px 12px;
-    border-radius: 4px;
-    margin-left: -40px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.stock-table tbody tr:hover {
+    background-color: #f7faf8;
+}
+
+.stock-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.stock-table .empty-state {
+    color: var(--color-muted);
+    padding: 18px 14px;
+    text-align: center;
 }
 
 .product-delete {
@@ -179,8 +206,8 @@ li {
         min-width: 100%;
     }
 
-    .stock-item {
-        align-items: flex-start;
-        flex-direction: column;
+    .stock-table th,
+    .stock-table td {
+        padding: 10px;
     }
 }

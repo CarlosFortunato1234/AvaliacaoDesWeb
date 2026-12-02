@@ -92,10 +92,14 @@ async function buscarTodos(produtoSelecionado = "") {
             option.textContent = `${produto.id} - ${produto.produto}`
             seletorProduto.appendChild(option)
 
-            const li = document.createElement("li")
-            li.className = "stock-item"
-            const descricao = document.createElement("span")
-            descricao.textContent = `ID ${produto.id} | ${produto.produto}: ${produto.estoqueAtual} em estoque`
+            const linha = document.createElement("tr")
+            const idCell = document.createElement("td")
+            idCell.textContent = produto.id
+            const produtoCell = document.createElement("td")
+            produtoCell.textContent = produto.produto
+            const saldoCell = document.createElement("td")
+            saldoCell.textContent = `${produto.estoqueAtual} em estoque`
+            const acoesCell = document.createElement("td")
 
             const botaoExcluir = document.createElement("button")
             botaoExcluir.type = "button"
@@ -105,8 +109,9 @@ async function buscarTodos(produtoSelecionado = "") {
                 excluirProduto(produto.id, produto.produto)
             )
 
-            li.append(descricao, botaoExcluir)
-            listaEstoque.appendChild(li)
+            acoesCell.appendChild(botaoExcluir)
+            linha.append(idCell, produtoCell, saldoCell, acoesCell)
+            listaEstoque.appendChild(linha)
         })
 
         if (produtoSelecionadoAntes && produtos.some(produto => String(produto.id) === produtoSelecionadoAntes)) {
@@ -114,7 +119,13 @@ async function buscarTodos(produtoSelecionado = "") {
         }
 
         if (produtos.length === 0) {
-            listaEstoque.textContent = "Nenhum produto cadastrado."
+            const linhaVazia = document.createElement("tr")
+            const mensagemVazia = document.createElement("td")
+            mensagemVazia.className = "empty-state"
+            mensagemVazia.colSpan = 4
+            mensagemVazia.textContent = "Nenhum produto cadastrado."
+            linhaVazia.appendChild(mensagemVazia)
+            listaEstoque.appendChild(linhaVazia)
         }
 
         movimentacoes.forEach(movimento => {
