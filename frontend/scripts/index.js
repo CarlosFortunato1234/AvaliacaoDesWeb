@@ -1,101 +1,147 @@
+const api = 'http://localhost:3004/api/v1'
 
-// C - POST: cadastra uma movimentação.
-async function criar() {
-    const id = Number(document.getElementById('id').value)
-    const produto = document.getElementById('produto').value
-    const tipomovi = document.getElementById('tipomovi').value
-    const quantidade = Number(document.getElementById('quantidade').value)
-    const responsavel = document.getElementById('responsavel').value
+async function cadastrarProduto() {
+    const id = Number(document.getElementById('idProduto').value)
+    const produto = document.getElementById('produto').value.trim()
+    const estoqueInicial = document.getElementById('estoqueInicial').value
+    const responsavel = document.getElementById('responsavelInicial').value.trim()
 
-    const response = await fetch('http://localhost:3004/api/v1/produto', {
+    const response = await fetch(`${api}/produto`, {
         method: "POST",
         headers: {
             "content-type": "application/json"
         },
-        body: JSON.stringify({id, produto, tipomovi, quantidade, responsavel})
+        body: JSON.stringify({id, produto, estoqueInicial, responsavel})
     })
-
     const dados = await response.json()
     const resultado = document.getElementById('resultado')
+
     resultado.innerText = response.ok
-        ? `${dados.message} Estoque atual: ${dados.estoqueAtual}.`
+        ? `${dados.message} Saldo inicial: ${dados.produto.estoqueAtual}.`
         : dados.message
 
     if (response.ok) {
-        await buscarTodos()
+        await buscarTodos(String(id))
+        document.getElementById('idProduto').value = ""
+        document.getElementById('produto').value = ""
+        document.getElementById('estoqueInicial').value = ""
+        document.getElementById('responsavelInicial').value = ""
     }
 }
 
-// R - GET: recebe um array e monta os itens da lista.
-async function buscarTodos() {
-    const response = await fetch('http://localhost:3004/api/v1/produto')
-    const data = await response.json()
-    const lista = document.getElementById('listaprodutos')
-    const listaEstoque = document.getElementById('listaestoque')
-
-    lista.innerHTML = ""
-    listaEstoque.innerHTML = ""
-
-    if (data.length === 0) {
-        listaEstoque.innerText = "Nenhum produto em estoque."
-        lista.innerText = "Nenhuma movimentação cadastrada."
-        return
-    }
-
-    const saldos = new Map()
-    data.forEach(movimento => {
-        saldos.set(movimento.produto.trim().toLocaleLowerCase('pt-BR'), {
-            produto: movimento.produto,
-            estoqueAtual: movimento.estoqueAtual
-        })
-
-        const li = document.createElement("li")
-        const tipo = movimento.tipomovi === "E" ? "Entrada" : "Saída"
-        li.innerText = `ID: ${movimento.id} | PRODUTO: ${movimento.produto} | MOVIMENTAÇÃO: ${tipo} | QTD. MOVIMENTADA: ${movimento.quantidade} | RESPONSÁVEL: ${movimento.responsavel}`
-        lista.appendChild(li)
-    })
-
-    saldos.forEach(saldo => {
-        const li = document.createElement("li")
-        li.className = "stock-item"
-        li.innerText = `${saldo.produto}: ${saldo.estoqueAtual} em estoque`
-        listaEstoque.appendChild(li)
-    })
-}
-
-// U - PUT: atualiza os dados da movimentação selecionada.
-async function alterar() {
-    const id = Number(document.getElementById('id').value)
-    const produto = document.getElementById('produto').value
+async function atualizarSaldo() {
+    const produtoId = Number(document.getElementById('produtoMovimentacao').value)
     const tipomovi = document.getElementById('tipomovi').value
-    const quantidade = Number(document.getElementById('quantidade').value)
-    const responsavel = document.getElementById('responsavel').value
+    const quantidade = document.getElementById('quantidade').value
+    const responsavel = document.getElementById('responsavel').value.trim()
 
-    const response = await fetch(`http://localhost:3004/api/v1/produto/${id}`, {
-        method: "PUT",
+    const response = await fetch(`${api}/movimentacao`, {
+        method: "POST",
         headers: {
             "content-type": "application/json"
         },
-        body: JSON.stringify({produto, tipomovi, quantidade, responsavel})
+        body: JSON.stringify({produtoId, tipomovi, quantidade, responsavel})
     })
-
     const dados = await response.json()
-    document.getElementById('resultado').innerText = response.ok
-        ? `${dados.message} Estoque atual: ${dados.estoqueAtual}.`
-        : dados.message
+    const resultado = document.getElementById('resultado')
+
+    resultado.innerText = dados.message
 
     if (response.ok) {
-        await buscarTodos()
+        document.getElementById('idMovimentacao').value = dados.movimentacao.id
+        document.getElementById('quantidade').value = ""
+        await buscarTodos(String(produtoId))
     }
 }
 
-// D - DELETE: basta o ID na URL.
-async function deletar() {
-    const id = Number(document.getElementById('id').value)
-    const response = await fetch(`http://localhost:3004/api/v1/produto/${id}`, {
+async function buscarTodos(produtoSelecionado = "") {
+    const resultado = document.getElementById('resultado')
+
+    try {
+        const [respostaProdutos, respostaMovimentacoes] = await Promise.all([
+            fetch(`${api}/produto`),
+            fetch(`${api}/movimentacao`)
+        ])
+
+        if (!respostaProdutos.ok || !respostaMovimentacoes.ok) {
+            resultado.innerText = "Não foi possível carregar produtos e movimentações."
+            return
+        }
+
+        const produtos = await respostaProdutos.json()
+        const movimentacoes = await respostaMovimentacoes.json()
+        const listaEstoque = document.getElementById('listaestoque')
+        const listaMovimentacoes = document.getElementById('listaMovimentacoes')
+        const seletorProduto = document.getElementById('produtoMovimentacao')
+        const produtoSelecionadoAntes = produtoSelecionado || seletorProduto.value
+
+        listaEstoque.innerHTML = ""
+        listaMovimentacoes.innerHTML = ""
+        seletorProduto.innerHTML = ""
+
+        const opcaoInicial = document.createElement("option")
+        opcaoInicial.value = ""
+        opcaoInicial.disabled = true
+        opcaoInicial.selected = !produtoSelecionadoAntes
+        opcaoInicial.textContent = "Selecione um produto"
+        seletorProduto.appendChild(opcaoInicial)
+
+        produtos.forEach(produto => {
+            const option = document.createElement("option")
+            option.value = produto.id
+            option.textContent = `${produto.id} - ${produto.produto}`
+            seletorProduto.appendChild(option)
+
+            const li = document.createElement("li")
+            li.className = "stock-item"
+            const descricao = document.createElement("span")
+            descricao.textContent = `ID ${produto.id} | ${produto.produto}: ${produto.estoqueAtual} em estoque`
+
+            const botaoExcluir = document.createElement("button")
+            botaoExcluir.type = "button"
+            botaoExcluir.className = "danger product-delete"
+            botaoExcluir.textContent = "Excluir produto"
+            botaoExcluir.addEventListener("click", () =>
+                excluirProduto(produto.id, produto.produto)
+            )
+
+            li.append(descricao, botaoExcluir)
+            listaEstoque.appendChild(li)
+        })
+
+        if (produtoSelecionadoAntes && produtos.some(produto => String(produto.id) === produtoSelecionadoAntes)) {
+            seletorProduto.value = produtoSelecionadoAntes
+        }
+
+        if (produtos.length === 0) {
+            listaEstoque.textContent = "Nenhum produto cadastrado."
+        }
+
+        movimentacoes.forEach(movimento => {
+            const li = document.createElement("li")
+            const tipo = movimento.tipomovi === "E" ? "Entrada" : "Saída"
+            const origem = movimento.origem === "estoque-inicial" ? " (Estoque inicial)" : ""
+            li.textContent = `ID ${movimento.id} | ${movimento.produto} | ${tipo}: ${movimento.quantidade} | Responsável: ${movimento.responsavel}${origem}`
+            listaMovimentacoes.appendChild(li)
+        })
+
+        if (movimentacoes.length === 0) {
+            listaMovimentacoes.textContent = "Nenhuma movimentação cadastrada."
+        }
+    } catch (error) {
+        const detalhe = error instanceof Error ? error.message : String(error)
+        resultado.innerText = `Falha ao carregar os dados: ${detalhe}`
+    }
+}
+
+async function excluirProduto(id, nome) {
+    if (!window.confirm(`Excluir o produto "${nome}"? O histórico será preservado; produtos com movimentações não podem ser excluídos.`)) {
+        return
+    }
+
+    const response = await fetch(`${api}/produto/${id}`, {
         method: "DELETE"
     })
-
     const dados = await response.json()
     document.getElementById('resultado').innerText = dados.message
 
@@ -104,10 +150,9 @@ async function deletar() {
     }
 }
 
-// R - GET por ID: consulta uma movimentação e preenche os campos.
-async function buscarUm() {
-    const id = Number(document.getElementById('id').value)
-    const response = await fetch(`http://localhost:3004/api/v1/produto/${id}`)
+async function buscarMovimentacao() {
+    const id = Number(document.getElementById('idMovimentacao').value)
+    const response = await fetch(`${api}/movimentacao/${id}`)
     const dados = await response.json()
     const resultado = document.getElementById('resultado')
 
@@ -116,11 +161,49 @@ async function buscarUm() {
         return
     }
 
-    document.getElementById('id').value = dados.id
-    document.getElementById('produto').value = dados.produto
+    document.getElementById('produtoMovimentacao').value = dados.produtoId
     document.getElementById('tipomovi').value = dados.tipomovi
     document.getElementById('quantidade').value = dados.quantidade
     document.getElementById('responsavel').value = dados.responsavel
-    resultado.innerText = `Movimentação encontrada. Estoque atual: ${dados.estoqueAtual}.`
+    resultado.innerText = `Movimentação encontrada. Saldo atual: ${dados.estoqueAtual}.`
 }
 
+async function alterar() {
+    const id = Number(document.getElementById('idMovimentacao').value)
+    const produtoId = Number(document.getElementById('produtoMovimentacao').value)
+    const tipomovi = document.getElementById('tipomovi').value
+    const quantidade = document.getElementById('quantidade').value
+    const responsavel = document.getElementById('responsavel').value.trim()
+
+    const response = await fetch(`${api}/movimentacao/${id}`, {
+        method: "PUT",
+        headers: {
+            "content-type": "application/json"
+        },
+        body: JSON.stringify({produtoId, tipomovi, quantidade, responsavel})
+    })
+    const dados = await response.json()
+    document.getElementById('resultado').innerText = response.ok
+        ? `${dados.message} Saldo atual: ${dados.estoqueAtual}.`
+        : dados.message
+
+    if (response.ok) {
+        await buscarTodos(String(produtoId))
+    }
+}
+
+async function deletar() {
+    const id = Number(document.getElementById('idMovimentacao').value)
+    const response = await fetch(`${api}/movimentacao/${id}`, {
+        method: "DELETE"
+    })
+    const dados = await response.json()
+    document.getElementById('resultado').innerText = dados.message
+
+    if (response.ok) {
+        document.getElementById('idMovimentacao').value = ""
+        await buscarTodos()
+    }
+}
+
+buscarTodos()

@@ -12,24 +12,47 @@
     <main>
         <header>
             <h1>Gestão de Produtos</h1>
-            <p>Cadastre, Consulte, movimente estoque e remova produtos em um só lugar.</p>
-            <section>
-                <div>
-                    <span>Dados do produto</span>
-                    <h2>Gerenciar cadastro de produto</h2>
-                </div>
+            <p>Cadastre produtos, registre entradas e saídas e acompanhe o saldo.</p>
 
+            <section>
+                <span>Cadastro</span>
+                <h2>Cadastrar produtos</h2>
+                <p>O estoque inicial será registrado como uma entrada.</p>
                 <div class="fields">
                     <label class="field">
-                        <span>ID:</span>
-                        <input type="number" id="id" min="1" step="1" placeholder="Ex.: 7" autocomplete="off">
+                        <span>ID do produto:</span>
+                        <input type="number" id="idProduto" min="1" step="1" placeholder="Ex.: 7">
                     </label>
                     <label class="field">
-                        <span>PRODUTO:</span>
-                        <input type="text" id="produto" placeholder="Nome do produto" autocomplete="off">
+                        <span>Produto:</span>
+                        <input type="text" id="produto" placeholder="Nome do produto">
                     </label>
                     <label class="field">
-                        <span>TIPO DE MOVIMENTAÇÃO:</span>
+                        <span>Estoque inicial:</span>
+                        <input type="number" id="estoqueInicial" min="0" step="any" placeholder="Ex.: 10">
+                    </label>
+                    <label class="field">
+                        <span>Responsável:</span>
+                        <input type="text" id="responsavelInicial" placeholder="Nome do responsável">
+                    </label>
+                </div>
+                <div class="action">
+                    <button type="button" class="primary" onclick="cadastrarProduto()">Cadastrar produtos</button>
+                </div>
+            </section>
+
+            <section>
+                <span>Movimentação</span>
+                <h2>Atualizar saldo</h2>
+                <div class="fields">
+                    <label class="field">
+                        <span>Produto:</span>
+                        <select id="produtoMovimentacao">
+                            <option value="" selected disabled>Selecione um produto</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Tipo:</span>
                         <select id="tipomovi">
                             <option value="" selected disabled>Selecione</option>
                             <option value="E">Entrada</option>
@@ -38,35 +61,45 @@
                     </label>
                     <label class="field">
                         <span>Quantidade:</span>
-                        <input type="number" id="quantidade" min="0.01" step="any" placeholder="Quantidade" autocomplete="off">
+                        <input type="number" id="quantidade" min="0.01" step="any" placeholder="Quantidade">
                     </label>
                     <label class="field">
-                        <span>RESPONSÁVEL:</span>
-                        <input type="text" id="responsavel" placeholder="Nome do responsável" autocomplete="off">
+                        <span>Responsável:</span>
+                        <input type="text" id="responsavel" placeholder="Nome do responsável">
                     </label>
                 </div>
-                <!-- MANTER os onclick; devem chamar funções existentes no JS. -->
                 <div class="action">
-                    <button type="button" class="primary" onclick="criar()">Registrar movimentação</button>
-                    <button type="button" class="secondary" onclick="buscarTodos()">Atualizar saldo e histórico</button>
-                    <button type="button" class="secondary" onclick="buscarUm()">Consultar por ID</button>
-                    <button type="button" class="secondary" onclick="alterar()">Salvar alteração</button>
-                    <button type="button" class="danger" onclick="deletar()">Excluir movimentação</button>
+                    <button type="button" class="primary" onclick="atualizarSaldo()">Atualizar saldo</button>
+                    <button type="button" class="secondary" onclick="buscarTodos()">Atualizar listas</button>
                 </div>
                 <p class="feedback" id="resultado"></p>
             </section>
+
             <section>
-                <div>
-                    <span>Cadastros</span>
-                    <h2>Saldo atual por produto</h2>
-                    <ul id="listaestoque"></ul>
-                    <h2>Histórico de movimentações</h2>
-                    <ul id="listaprodutos"></ul>
+                <span>Estoque</span>
+                <h2>Saldo atual por produto</h2>
+                <ul id="listaestoque"></ul>
+            </section>
+
+            <section>
+                <span>Auditoria</span>
+                <h2>Histórico de movimentações</h2>
+                <div class="fields movement-search">
+                    <label class="field">
+                        <span>ID da movimentação:</span>
+                        <input type="number" id="idMovimentacao" min="1" step="1" placeholder="Ex.: 1">
+                    </label>
                 </div>
+                <div class="action">
+                    <button type="button" class="secondary" onclick="buscarMovimentacao()">Consultar movimentação</button>
+                    <button type="button" class="secondary" onclick="alterar()">Salvar alteração</button>
+                    <button type="button" class="danger" onclick="deletar()">Excluir movimentação</button>
+                </div>
+                <ul id="listaMovimentacoes"></ul>
             </section>
         </header>
     </main>
-    <!-- MANTER: conecta este HTML ao JavaScript do frontend. -->
     <script src="scripts/index.js"></script>
 </body>
+
 </html>
